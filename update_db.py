@@ -66,17 +66,19 @@ CCF_SIGNIFICANT_STOPWORDS = {
 }
 
 # Quota & Runtime Security Settings
-MAX_API_CALLS_HARD_LIMIT = 480  # Strict script limit (max 500 allowed per day by API)
-KILL_SWITCH_THRESHOLD = 450     # Stop loop cleanly when reached
+DEFAULT_PRIMARY_MODEL = "gemma-4-31b-it"
+DEFAULT_FALLBACK_MODELS = ["gemma-4-26b-a4b-it"]
+MAX_API_CALLS_HARD_LIMIT = 10000  # Daily script limit (API quota is 16K RPD)
+KILL_SWITCH_THRESHOLD = 9500      # Stop loop cleanly when reached
 MAX_RUNTIME_SECONDS = int(os.environ.get("MAX_RUNTIME_SECONDS", 4 * 3600))
 MAX_CONSECUTIVE_API_FAILURES = 10
 TARGET_YEAR = 2027              # Default target edition year
 
-# Selection Triage Settings (Max 80 total)
-MAX_BATCH_SIZE = 80
-MAX_PENDING_SLOTS = 40
-MAX_INCOMPLETE_SLOTS = 20
-MAX_NOT_FOUND_SLOTS = 20
+# Selection Triage Settings (Max 250 total)
+MAX_BATCH_SIZE = 250
+MAX_PENDING_SLOTS = 150
+MAX_INCOMPLETE_SLOTS = 50
+MAX_NOT_FOUND_SLOTS = 50
 
 # Known aggregator/generic domains whose bare root URLs must be rejected
 GENERIC_ROOT_DOMAINS = {
@@ -95,6 +97,8 @@ GENERIC_ROOT_DOMAINS = {
 # Global API Call & Failure Counters
 api_calls_count = 0
 consecutive_api_failures = 0
+model_calls_count = {}
+active_fallback_models = list(DEFAULT_FALLBACK_MODELS)
 
 
 class TransientAPIError(Exception):
@@ -114,60 +118,74 @@ def load_config():
                 config = yaml.safe_load(f) or {}
         except Exception as e:
             print(f"Warning: Failed to load config.yaml: {e}")
-            
+
     gemini_key = os.environ.get("GEMINI_API_KEY") or config.get("gemini_api_key")
-    model_id = os.environ.get("GEMINI_MODEL_ID") or config.get("model_id") or "gemma-4-31b-it"
-    
+    model_id = os.environ.get("GEMINI_MODEL_ID") or config.get("model_id") or DEFAULT_PRIMARY_MODEL
+
+    env_fallbacks = os.environ.get("GEMINI_FALLBACK_MODELS")
+    if env_fallbacks is not None:
+        fallback_models = [m.strip() for m in env_fallbacks.split(",") if m.strip()]
+    elif isinstance(config.get("fallback_models"), list):
+        fallback_models = [str(m).strip() for m in config["fallback_models"] if str(m).strip()]
+    else:
+        fallback_models = list(DEFAULT_FALLBACK_MODELS)
+
     return {
         "gemini_api_key": gemini_key,
-        "model_id": model_id
+        "model_id": model_id,
+        "fallback_models": fallback_models,
     }
 
 
-def make_grounded_gemini_api_call(payload, api_key, model, max_retries=3, timeout=90):
+def make_grounded_gemini_api_call(payload, api_key, model, max_retries=2, timeout=90, fallback_models=None):
     """
-    Query Gemini / Gemma API with optional Google Search Grounding.
-    Tracks global api_calls_count and consecutive_api_failures, raising TransientAPIError on failure.
+    Query Gemini / Gemma API with optional Google Search Grounding and automatic model fallback.
+    Tracks global api_calls_count, model_calls_count, and consecutive_api_failures,
+    raising TransientAPIError only if all candidate models fail.
     """
-    global api_calls_count, consecutive_api_failures
-    api_calls_count += 1
+    global api_calls_count, consecutive_api_failures, model_calls_count
 
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+    fallbacks = active_fallback_models if fallback_models is None else fallback_models
+    candidate_models = [model] + [m for m in (fallbacks or []) if m and m != model]
     headers = {"Content-Type": "application/json"}
-
-    print(f"    [API Call #{api_calls_count}] Executing request...")
     last_error = "Unknown API error"
 
-    for attempt in range(max_retries):
-        backoff = 10 * (attempt + 1)
-        try:
-            response = requests.post(url, json=payload, headers=headers, timeout=timeout)
+    for model_idx, cand_model in enumerate(candidate_models):
+        api_calls_count += 1
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{cand_model}:generateContent?key={api_key}"
+        print(f"    [API Call #{api_calls_count}] Executing request ({cand_model})...")
 
-            if response.status_code == 200:
-                consecutive_api_failures = 0
-                return response.json()
-            elif response.status_code == 429:
-                last_error = f"HTTP 429 (Rate Limited)"
-                print(f"    [Warning] API returned 429 (Rate Limited). Sleeping {backoff}s... (Attempt {attempt+1}/{max_retries})")
+        for attempt in range(max_retries):
+            backoff = 10 * (attempt + 1)
+            try:
+                response = requests.post(url, json=payload, headers=headers, timeout=timeout)
+
+                if response.status_code == 200:
+                    consecutive_api_failures = 0
+                    model_calls_count[cand_model] = model_calls_count.get(cand_model, 0) + 1
+                    return response.json()
+                elif response.status_code == 429:
+                    last_error = f"{cand_model} HTTP 429 (Rate Limited)"
+                    print(f"    [Warning] {cand_model} returned 429 (Rate Limited). Sleeping {backoff}s... (Attempt {attempt+1}/{max_retries})")
+                    time.sleep(backoff)
+                elif response.status_code >= 500:
+                    last_error = f"{cand_model} HTTP {response.status_code} (Server Error)"
+                    print(f"    [Warning] {cand_model} Server Error ({response.status_code}). Sleeping {backoff}s... (Attempt {attempt+1}/{max_retries})")
+                    time.sleep(backoff)
+                else:
+                    last_error = f"{cand_model} HTTP {response.status_code}: {response.text[:200]}"
+                    print(f"    [Error] {cand_model} API Call failed with HTTP {response.status_code}: {response.text}")
+                    break
+            except requests.RequestException as e:
+                last_error = f"{cand_model} {e}"
+                print(f"    [Exception] {cand_model} API error: {e}. Sleeping {backoff}s... (Attempt {attempt+1}/{max_retries})")
                 time.sleep(backoff)
-            elif response.status_code >= 500:
-                last_error = f"HTTP {response.status_code} (Server Error)"
-                print(f"    [Warning] Server Error ({response.status_code}). Sleeping {backoff}s... (Attempt {attempt+1}/{max_retries})")
-                time.sleep(backoff)
-            else:
-                last_error = f"HTTP {response.status_code}: {response.text[:200]}"
-                print(f"    [Error] API Call failed with HTTP {response.status_code}: {response.text}")
-                consecutive_api_failures += 1
-                raise TransientAPIError(last_error)
-        except TransientAPIError:
-            raise
-        except requests.RequestException as e:
-            last_error = str(e)
-            print(f"    [Exception] API error: {e}. Sleeping {backoff}s... (Attempt {attempt+1}/{max_retries})")
-            time.sleep(backoff)
+
+        if model_idx + 1 < len(candidate_models):
+            print(f"    [Fallback] {cand_model} unavailable ({last_error}). Switching to {candidate_models[model_idx + 1]}...")
 
     consecutive_api_failures += 1
-    raise TransientAPIError(f"Exhausted {max_retries} retries: {last_error}")
+    raise TransientAPIError(f"Exhausted models {candidate_models}: {last_error}")
 
 
 def parse_extracted_json(raw_json):
@@ -1558,6 +1576,7 @@ def _write_run_summary(processed_count, ccfddl_synced, circuit_breaker_triggered
         "ccfddl_synced": ccfddl_synced,
         "sources_telemetry": sources_telemetry or {},
         "api_calls_count": api_calls_count,
+        "model_calls_count": dict(model_calls_count),
         "consecutive_api_failures": consecutive_api_failures,
         "circuit_breaker_triggered": bool(circuit_breaker_triggered),
         "done_count": done_count,
@@ -1575,9 +1594,12 @@ def _write_run_summary(processed_count, ccfddl_synced, circuit_breaker_triggered
 # MAIN EXECUTION PIPELINE
 # ==========================================
 def main():
+    global active_fallback_models, model_calls_count
     config = load_config()
     api_key = config.get("gemini_api_key")
     model = config.get("model_id")
+    active_fallback_models = config.get("fallback_models", list(DEFAULT_FALLBACK_MODELS))
+    model_calls_count = {}
 
     if not api_key:
         print("Error: GEMINI_API_KEY environment variable or config key is missing.")
@@ -1586,7 +1608,7 @@ def main():
     print("=" * 60)
     print("STARTING AUTONOMOUS CONFERENCE DATABASE PIPELINE")
     print(f"Timestamp   : {datetime.now(timezone.utc).isoformat()}")
-    print(f"Model ID    : {model}")
+    print(f"Model ID    : {model} (Fallbacks: {active_fallback_models})")
     print(f"API Target  : Max {MAX_API_CALLS_HARD_LIMIT} calls (Kill switch at {KILL_SWITCH_THRESHOLD})")
     print(f"Time Budget : {MAX_RUNTIME_SECONDS}s (Circuit breaker at {MAX_CONSECUTIVE_API_FAILURES} consecutive errors)")
     print("=" * 60)

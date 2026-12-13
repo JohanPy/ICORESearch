@@ -590,6 +590,58 @@ class TestRolloverAndPersistence(unittest.TestCase):
             ):
                 self.assertIn(k, summary)
             self.assertEqual(summary["processed_count"], 1)
+            self.assertIn("model_calls_count", summary)
+
+    def test_model_fallback_to_gemma_4_26b_on_primary_503(self):
+        self.assertEqual(update_db.MAX_API_CALLS_HARD_LIMIT, 10000)
+        self.assertEqual(update_db.KILL_SWITCH_THRESHOLD, 9500)
+        self.assertIn("gemma-4-26b-a4b-it", update_db.DEFAULT_FALLBACK_MODELS)
+
+        resp_503 = MagicMock(status_code=503, text="UNAVAILABLE")
+        resp_200 = MagicMock(status_code=200)
+        resp_200.json.return_value = {"candidates": [{"content": {"parts": [{"text": "ok"}]}}]}
+
+        called_urls = []
+        def fake_post(url, **kwargs):
+            called_urls.append(url)
+            if "gemma-4-31b-it" in url:
+                return resp_503
+            return resp_200
+
+        with patch("update_db.requests.post", side_effect=fake_post), \
+             patch("update_db.time.sleep", return_value=None), \
+             patch.object(update_db, "api_calls_count", 0), \
+             patch.object(update_db, "consecutive_api_failures", 3), \
+             patch.object(update_db, "model_calls_count", {}):
+            res = update_db.make_grounded_gemini_api_call(
+                {"contents": []},
+                "dummy_key",
+                "gemma-4-31b-it",
+                max_retries=2,
+                fallback_models=["gemma-4-26b-a4b-it"],
+            )
+            self.assertEqual(res["candidates"][0]["content"]["parts"][0]["text"], "ok")
+            self.assertEqual(update_db.consecutive_api_failures, 0)
+            self.assertEqual(update_db.model_calls_count.get("gemma-4-26b-a4b-it"), 1)
+            self.assertEqual(sum("gemma-4-31b-it" in u for u in called_urls), 2)
+            self.assertEqual(sum("gemma-4-26b-a4b-it" in u for u in called_urls), 1)
+
+    def test_model_fallback_exhausted_raises_transient_error(self):
+        resp_503 = MagicMock(status_code=503, text="UNAVAILABLE")
+        with patch("update_db.requests.post", return_value=resp_503), \
+             patch("update_db.time.sleep", return_value=None), \
+             patch.object(update_db, "api_calls_count", 0), \
+             patch.object(update_db, "consecutive_api_failures", 0), \
+             patch.object(update_db, "model_calls_count", {}):
+            with self.assertRaises(update_db.TransientAPIError):
+                update_db.make_grounded_gemini_api_call(
+                    {"contents": []},
+                    "dummy_key",
+                    "gemma-4-31b-it",
+                    max_retries=2,
+                    fallback_models=["gemma-4-26b-a4b-it"],
+                )
+            self.assertEqual(update_db.consecutive_api_failures, 1)
 
 
 if __name__ == "__main__":
