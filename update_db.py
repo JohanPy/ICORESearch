@@ -68,8 +68,14 @@ CCF_SIGNIFICANT_STOPWORDS = {
 # Quota & Runtime Security Settings
 DEFAULT_PRIMARY_MODEL = "gemma-4-31b-it"
 DEFAULT_FALLBACK_MODELS = ["gemma-4-26b-a4b-it"]
-MAX_API_CALLS_HARD_LIMIT = 10000  # Daily script limit (API quota is 16K RPD)
+MAX_API_CALLS_HARD_LIMIT = 10000  # Daily script limit (API quota is 16K RPD per model)
 KILL_SWITCH_THRESHOLD = 9500      # Stop loop cleanly when reached
+MAX_RPM_PER_MODEL = 24            # Safety headroom under 30 RPM per model
+MAX_TPM_PER_MODEL = 13500         # Safety headroom under 16K TPM per model
+MODEL_COOLDOWN_SECONDS = 600      # 10 min temporary cooldown after 3 consecutive failures on a model
+MODEL_COOLDOWN_THRESHOLD = 3
+GROUNDED_TIMEOUT_SECONDS = 180    # Allow slow 31B grounded calls up to 3 min without double-retrying on timeout
+JSON_TIMEOUT_SECONDS = 90
 MAX_RUNTIME_SECONDS = int(os.environ.get("MAX_RUNTIME_SECONDS", 4 * 3600))
 MAX_CONSECUTIVE_API_FAILURES = 10
 TARGET_YEAR = 2027              # Default target edition year
@@ -79,6 +85,9 @@ MAX_BATCH_SIZE = 250
 MAX_PENDING_SLOTS = 150
 MAX_INCOMPLETE_SLOTS = 50
 MAX_NOT_FOUND_SLOTS = 50
+
+# Rank priority order: A first, then A*, then B, then C, then everything else
+RANK_PRIORITY_ORDER = {"A": 0, "A*": 1, "B": 2, "C": 3}
 
 # Known aggregator/generic domains whose bare root URLs must be rejected
 GENERIC_ROOT_DOMAINS = {
@@ -94,11 +103,61 @@ GENERIC_ROOT_DOMAINS = {
     "www.easychair.org",
 }
 
-# Global API Call & Failure Counters
+# Global API Call, Rate-Limit & Failure Counters
 api_calls_count = 0
 consecutive_api_failures = 0
 model_calls_count = {}
+model_tokens_count = {}
 active_fallback_models = list(DEFAULT_FALLBACK_MODELS)
+_model_request_timestamps = {}
+_model_token_window = {}
+_model_consecutive_failures = {}
+_model_cooldown_until = {}
+
+
+def get_rank_priority(rank):
+    """Return numeric sort priority for CORE ranks: A (0) -> A* (1) -> B (2) -> C (3) -> rest (4)."""
+    return RANK_PRIORITY_ORDER.get(str(rank or "").strip(), 4)
+
+
+def _throttle_model_if_needed(model_id):
+    """Enforce per-model sliding 60s RPM and TPM limits so quotas never hit 429."""
+    now = time.monotonic()
+    cutoff = now - 60.0
+
+    req_ts = [t for t in _model_request_timestamps.get(model_id, []) if t > cutoff]
+    _model_request_timestamps[model_id] = req_ts
+
+    tok_win = [(t, tok) for t, tok in _model_token_window.get(model_id, []) if t > cutoff]
+    _model_token_window[model_id] = tok_win
+
+    sleep_for = 0.0
+    if len(req_ts) >= MAX_RPM_PER_MODEL:
+        sleep_for = max(sleep_for, (req_ts[0] + 60.5) - now)
+    if sum(tok for _, tok in tok_win) >= MAX_TPM_PER_MODEL and tok_win:
+        sleep_for = max(sleep_for, (tok_win[0][0] + 60.5) - now)
+
+    if sleep_for > 0:
+        print(f"    [Throttle] {model_id} near 60s RPM/TPM cap. Sleeping {sleep_for:.1f}s...")
+        time.sleep(sleep_for)
+        now = time.monotonic()
+
+    _model_request_timestamps.setdefault(model_id, []).append(now)
+
+
+def _record_model_tokens(model_id, response_json):
+    """Track token usage from usageMetadata for per-model TPM throttling and telemetry."""
+    if not isinstance(response_json, dict):
+        return
+    usage = response_json.get("usageMetadata") or {}
+    total_tokens = usage.get("totalTokenCount") or 0
+    try:
+        total_tokens = int(total_tokens)
+    except (ValueError, TypeError):
+        total_tokens = 0
+    if total_tokens > 0:
+        _model_token_window.setdefault(model_id, []).append((time.monotonic(), total_tokens))
+        model_tokens_count[model_id] = model_tokens_count.get(model_id, 0) + total_tokens
 
 
 class TransientAPIError(Exception):
@@ -137,16 +196,34 @@ def load_config():
     }
 
 
-def make_grounded_gemini_api_call(payload, api_key, model, max_retries=2, timeout=90, fallback_models=None):
+def make_grounded_gemini_api_call(
+    payload,
+    api_key,
+    model,
+    max_retries=2,
+    timeout=GROUNDED_TIMEOUT_SECONDS,
+    fallback_models=None,
+    prefer_fast_model=False,
+):
     """
-    Query Gemini / Gemma API with optional Google Search Grounding and automatic model fallback.
-    Tracks global api_calls_count, model_calls_count, and consecutive_api_failures,
-    raising TransientAPIError only if all candidate models fail.
+    Query Gemini / Gemma API with optional Google Search Grounding, per-model RPM/TPM throttling,
+    adaptive model cooldown, and automatic fallback across independent model quotas.
+    Raises TransientAPIError only if all candidate models fail.
     """
     global api_calls_count, consecutive_api_failures, model_calls_count
 
     fallbacks = active_fallback_models if fallback_models is None else fallback_models
-    candidate_models = [model] + [m for m in (fallbacks or []) if m and m != model]
+    ordered = [model] + [m for m in (fallbacks or []) if m and m != model]
+    if prefer_fast_model and len(ordered) > 1:
+        # Route non-grounded JSON structuring to the faster MoE fallback model first to split RPM/TPM
+        ordered = ordered[1:] + [ordered[0]]
+
+    # Move models currently in temporary cooldown to the end (still tried if all others fail)
+    now = time.monotonic()
+    ready_models = [m for m in ordered if _model_cooldown_until.get(m, 0.0) <= now]
+    cooled_models = [m for m in ordered if _model_cooldown_until.get(m, 0.0) > now]
+    candidate_models = ready_models + cooled_models
+
     headers = {"Content-Type": "application/json"}
     last_error = "Unknown API error"
 
@@ -154,16 +231,22 @@ def make_grounded_gemini_api_call(payload, api_key, model, max_retries=2, timeou
         api_calls_count += 1
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{cand_model}:generateContent?key={api_key}"
         print(f"    [API Call #{api_calls_count}] Executing request ({cand_model})...")
+        model_failed = True
 
         for attempt in range(max_retries):
+            _throttle_model_if_needed(cand_model)
             backoff = 10 * (attempt + 1)
             try:
                 response = requests.post(url, json=payload, headers=headers, timeout=timeout)
 
                 if response.status_code == 200:
+                    data = response.json()
                     consecutive_api_failures = 0
+                    _model_consecutive_failures[cand_model] = 0
+                    _model_cooldown_until.pop(cand_model, None)
                     model_calls_count[cand_model] = model_calls_count.get(cand_model, 0) + 1
-                    return response.json()
+                    _record_model_tokens(cand_model, data)
+                    return data
                 elif response.status_code == 429:
                     last_error = f"{cand_model} HTTP 429 (Rate Limited)"
                     print(f"    [Warning] {cand_model} returned 429 (Rate Limited). Sleeping {backoff}s... (Attempt {attempt+1}/{max_retries})")
@@ -176,10 +259,21 @@ def make_grounded_gemini_api_call(payload, api_key, model, max_retries=2, timeou
                     last_error = f"{cand_model} HTTP {response.status_code}: {response.text[:200]}"
                     print(f"    [Error] {cand_model} API Call failed with HTTP {response.status_code}: {response.text}")
                     break
+            except requests.exceptions.Timeout as e:
+                last_error = f"{cand_model} {e}"
+                print(f"    [Timeout] {cand_model} timed out after {timeout}s. Failing over without re-burning quota...")
+                break
             except requests.RequestException as e:
                 last_error = f"{cand_model} {e}"
                 print(f"    [Exception] {cand_model} API error: {e}. Sleeping {backoff}s... (Attempt {attempt+1}/{max_retries})")
                 time.sleep(backoff)
+
+        if model_failed:
+            fails = _model_consecutive_failures.get(cand_model, 0) + 1
+            _model_consecutive_failures[cand_model] = fails
+            if fails >= MODEL_COOLDOWN_THRESHOLD and len(candidate_models) > 1:
+                _model_cooldown_until[cand_model] = time.monotonic() + MODEL_COOLDOWN_SECONDS
+                print(f"    [Cooldown] {cand_model} failed {fails}x consecutively. Cooling down for {MODEL_COOLDOWN_SECONDS}s.")
 
         if model_idx + 1 < len(candidate_models):
             print(f"    [Fallback] {cand_model} unavailable ({last_error}). Switching to {candidate_models[model_idx + 1]}...")
@@ -1126,13 +1220,19 @@ def select_batch_to_process(db, core_csv_path, max_batch=MAX_BATCH_SIZE):
                     item_info["days_to_deadline"] = days_to_dl
                     candidates_done_eligible.append((item_info, f"VERIFY_DONE ({days_to_dl}d to deadline)", "VERIFY"))
 
-    # 2. Sort DONE verification candidates by days_to_deadline ASCENDING
-    candidates_done_eligible.sort(key=lambda x: x[0].get("days_to_deadline", 999))
+    # 2. Prioritize by CORE Rank (A -> A* -> B -> C -> rest) across all pools
+    candidates_pending.sort(key=lambda x: get_rank_priority(x[0].get("rank")))
+    candidates_incomplete.sort(key=lambda x: get_rank_priority(x[0].get("rank")))
+    candidates_not_found.sort(key=lambda x: get_rank_priority(x[0].get("rank")))
+    # DONE verifications: prioritize nearest deadlines, tie-break by preferred rank
+    candidates_done_eligible.sort(
+        key=lambda x: (x[0].get("days_to_deadline", 999), get_rank_priority(x[0].get("rank")))
+    )
 
     # 3. Select allocations
-    selected_pending = candidates_pending[:MAX_PENDING_SLOTS]         # Max 60
-    selected_incomplete = candidates_incomplete[:MAX_INCOMPLETE_SLOTS] # Max 20
-    selected_not_found = candidates_not_found[:MAX_NOT_FOUND_SLOTS]   # Max 20
+    selected_pending = candidates_pending[:MAX_PENDING_SLOTS]
+    selected_incomplete = candidates_incomplete[:MAX_INCOMPLETE_SLOTS]
+    selected_not_found = candidates_not_found[:MAX_NOT_FOUND_SLOTS]
 
     batch = selected_pending + selected_incomplete + selected_not_found
 
@@ -1151,8 +1251,12 @@ def select_batch_to_process(db, core_csv_path, max_batch=MAX_BATCH_SIZE):
             c for c in (candidates_pending + candidates_incomplete + candidates_not_found)
             if c[0]["acronym"] not in used_acronyms
         ]
+        surplus_candidates.sort(key=lambda x: get_rank_priority(x[0].get("rank")))
         spillover_capacity = max_batch - len(batch)
         batch += surplus_candidates[:spillover_capacity]
+
+    # 6. Final execution order: strictly process Rank A first, then A*, then B, then C, then rest
+    batch.sort(key=lambda x: (get_rank_priority(x[0].get("rank")), 0 if x[2] == "VERIFY" else 1))
 
     print("=" * 60)
     print(f"BATCH SELECTION TRIAGE (Max: {max_batch}):")
@@ -1233,7 +1337,9 @@ Generate ONLY a JSON object (no surrounding text) with the following structure:
             }
             
             print(f"  [Harvest Phase 1] JSON Extraction & Analysis...")
-            res1_2 = make_grounded_gemini_api_call(payload1_2, api_key, model)
+            res1_2 = make_grounded_gemini_api_call(
+                payload1_2, api_key, model, timeout=JSON_TIMEOUT_SECONDS, prefer_fast_model=True
+            )
             if res1_2:
                 candidates2 = res1_2.get("candidates", [])
                 if candidates2 and candidates2[0].get("content", {}).get("parts", []):
@@ -1314,7 +1420,9 @@ Generate ONLY a JSON object (no surrounding text) with the following structure:
             }
             
             print(f"  [Harvest Phase 2] JSON Extraction & Analysis...")
-            res2_2 = make_grounded_gemini_api_call(payload2_2, api_key, model)
+            res2_2 = make_grounded_gemini_api_call(
+                payload2_2, api_key, model, timeout=JSON_TIMEOUT_SECONDS, prefer_fast_model=True
+            )
             if res2_2:
                 candidates2 = res2_2.get("candidates", [])
                 if candidates2 and candidates2[0].get("content", {}).get("parts", []):
@@ -1410,7 +1518,9 @@ Generate ONLY a JSON object (no surrounding text or markdown fences) with the fo
     }
 
     print(f"  [Harvest Phase 3 - Diagnostic] JSON Analysis...")
-    res2 = make_grounded_gemini_api_call(payload2, api_key, model)
+    res2 = make_grounded_gemini_api_call(
+        payload2, api_key, model, timeout=JSON_TIMEOUT_SECONDS, prefer_fast_model=True
+    )
     if res2:
         candidates2 = res2.get("candidates", [])
         if candidates2 and candidates2[0].get("content", {}).get("parts", []):
@@ -1577,6 +1687,7 @@ def _write_run_summary(processed_count, ccfddl_synced, circuit_breaker_triggered
         "sources_telemetry": sources_telemetry or {},
         "api_calls_count": api_calls_count,
         "model_calls_count": dict(model_calls_count),
+        "model_tokens_count": dict(model_tokens_count),
         "consecutive_api_failures": consecutive_api_failures,
         "circuit_breaker_triggered": bool(circuit_breaker_triggered),
         "done_count": done_count,
@@ -1594,12 +1705,18 @@ def _write_run_summary(processed_count, ccfddl_synced, circuit_breaker_triggered
 # MAIN EXECUTION PIPELINE
 # ==========================================
 def main():
-    global active_fallback_models, model_calls_count
+    global active_fallback_models, model_calls_count, model_tokens_count
+    global _model_request_timestamps, _model_token_window, _model_consecutive_failures, _model_cooldown_until
     config = load_config()
     api_key = config.get("gemini_api_key")
     model = config.get("model_id")
     active_fallback_models = config.get("fallback_models", list(DEFAULT_FALLBACK_MODELS))
     model_calls_count = {}
+    model_tokens_count = {}
+    _model_request_timestamps = {}
+    _model_token_window = {}
+    _model_consecutive_failures = {}
+    _model_cooldown_until = {}
 
     if not api_key:
         print("Error: GEMINI_API_KEY environment variable or config key is missing.")

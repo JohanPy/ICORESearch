@@ -643,6 +643,64 @@ class TestRolloverAndPersistence(unittest.TestCase):
                 )
             self.assertEqual(update_db.consecutive_api_failures, 1)
 
+    def test_timeout_fails_over_without_retrying_slow_model_and_fast_route_splits_quota(self):
+        import requests
+        resp_200 = MagicMock(status_code=200)
+        resp_200.json.return_value = {
+            "candidates": [{"content": {"parts": [{"text": "{}"}]}}],
+            "usageMetadata": {"totalTokenCount": 1200},
+        }
+        called_urls = []
+        def fake_post(url, **kwargs):
+            called_urls.append(url)
+            if "gemma-4-31b-it" in url:
+                raise requests.exceptions.ReadTimeout("31b slow")
+            return resp_200
+
+        with patch("update_db.requests.post", side_effect=fake_post), \
+             patch("update_db.time.sleep", return_value=None), \
+             patch.object(update_db, "api_calls_count", 0), \
+             patch.object(update_db, "consecutive_api_failures", 0), \
+             patch.object(update_db, "model_calls_count", {}), \
+             patch.object(update_db, "model_tokens_count", {}), \
+             patch.object(update_db, "_model_request_timestamps", {}), \
+             patch.object(update_db, "_model_token_window", {}), \
+             patch.object(update_db, "_model_consecutive_failures", {}), \
+             patch.object(update_db, "_model_cooldown_until", {}):
+            # 1. Timeout on 31b should NOT retry 31b (only 1 call to 31b, then 1 call to 26b)
+            update_db.make_grounded_gemini_api_call(
+                {"contents": []}, "key", "gemma-4-31b-it", max_retries=2, fallback_models=["gemma-4-26b-a4b-it"]
+            )
+            self.assertEqual(sum("gemma-4-31b-it" in u for u in called_urls), 1)
+            self.assertEqual(sum("gemma-4-26b-a4b-it" in u for u in called_urls), 1)
+            self.assertEqual(update_db.model_tokens_count.get("gemma-4-26b-a4b-it"), 1200)
+
+            # 2. prefer_fast_model=True should route directly to 26b first (0 extra calls to 31b)
+            called_urls.clear()
+            update_db.make_grounded_gemini_api_call(
+                {"contents": []}, "key", "gemma-4-31b-it", max_retries=2,
+                fallback_models=["gemma-4-26b-a4b-it"], prefer_fast_model=True
+            )
+            self.assertEqual(len(called_urls), 1)
+            self.assertIn("gemma-4-26b-a4b-it", called_urls[0])
+
+    def test_select_batch_prioritizes_A_then_Astar_then_B_then_C_then_other(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            core_path = os.path.join(tmpdir, "core.csv")
+            with open(core_path, "w", encoding="utf-8", newline="") as f:
+                writer = csv.writer(f)
+                writer.writerow(["ID", "Title", "Acronym", "Source", "Rank"])
+                writer.writerow(["1", "Nat Conf", "NATC", "ICORE2026", "National: USA"])
+                writer.writerow(["2", "C Conf", "CCONF", "ICORE2026", "C"])
+                writer.writerow(["3", "AStar Conf", "ASTAR", "ICORE2026", "A*"])
+                writer.writerow(["4", "B Conf", "BCONF", "ICORE2026", "B"])
+                writer.writerow(["5", "A Conf", "ACONF", "ICORE2026", "A"])
+
+            db = {}
+            batch = update_db.select_batch_to_process(db, core_path, max_batch=10)
+            ordered_ranks = [item[0]["rank"] for item in batch]
+            self.assertEqual(ordered_ranks, ["A", "A*", "B", "C", "National: USA"])
+
 
 if __name__ == "__main__":
     unittest.main()
