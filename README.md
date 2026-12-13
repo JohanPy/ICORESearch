@@ -13,22 +13,26 @@ The tool filters Computer Science conferences from the **CORE** ranking dataset,
 ## 🚀 Key Features
 
 ### 1. Interactive Web Dashboard (Frontend)
-* **Multi-criteria Filtering**: Dynamic search by Acronym, CORE Ranks (e.g., `A*`, `A`, `B`, `C`), Target Year, and Research Subject Areas.
-* **Dynamic Sorting**: One-click sorting by submission deadlines, rankings, or acronyms.
-* **Badges & Visual Status**: Clear indicators for upcoming vs. passed deadlines and "Deadline Extended" alerts.
-* **Community Contributions**: An edit button on every row allowing users to suggest corrections directly on GitHub via Pull Requests.
+* **Global Search & Multi-criteria Filtering**: Instant search (`/` shortcut) across acronyms, titles, topics, descriptions, and locations; CORE Rank buckets (`A*`, `A`, `B`, `C`, `National/Regional`, `Other`); Target Year; 5-state Status filter; Field of Research (FoR) tree; and strict Submission/Notification date filters.
+* **Researcher UX & Deadlines**: *Upcoming Deadlines Only* quick mode with color-coded countdown pills (`Today`, `In Xd`, `Passed`), `EXTENDED` & `Multi-cycle` badges, persistent `localStorage` **Watchlist (`★`)**, and shareable URL query parameters (`Share Filters`).
+* **Conference Detail Drawer & External Links**: Click any row to view full descriptions, historical **acceptance rates**, FoR subjects, locations, conference dates, multi-cycle round timelines, structured **other tracks** (e.g., `conf.researchr.org` SE tracks), submission guidelines (`review_mode`, `page_limit`, `portal`), provenance badges, and direct links to **Official Site**, **CFP**, **CORE Portal**, and **DBLP**.
+* **iCalendar (`.ics`) Export**: One-click RFC 5545 `.ics` download per conference or in bulk for filtered upcoming deadlines (including Abstract, Submission, Rebuttal, and Notification events with 3-day reminders).
+* **Community Contributions**: Every row links to a pre-filled GitHub Issue form ([conference_update.yml](.github/ISSUE_TEMPLATE/conference_update.yml)) instead of raw JSON editing.
 
-### 2. Autonomous Data Enrichment Pipeline (`update_db.py`)
-* **Cascading Extraction (Phase 1 & Phase 2)**:
-  * *Phase 1 (Official Website)*: Grounded search targeted at the domain and official site of the target edition.
-  * *Phase 2 (Aggregators)*: Fallback search on trusted reference aggregators (e.g., WikiCFP, Researchr) if the official site is not yet listed.
-* **Robust Redirect URL Resolution**: Resolves grounding search API redirect links with standard browser headers to capture canonical landing URLs.
-* **Dynamic Verification Engine**: High-frequency monitoring as deadlines approach to automatically detect postponements (*Firm Deadline / Extended*).
-* **Lifecycle Management (Rollover & Hibernation)**:
-  * Automatically transitions completed editions to the next year (`Target Year + 1`) and hibernates entries (75 days) to conserve API quotas.
+### 2. Autonomous Multi-Source Pipeline (`sources_sync.py` + `update_db.py`)
+* **Phase 0 Multi-Source Deterministic Hub (`sources_sync.py`)**: Fault-isolated adapters query 6 open-source feeds with cross-enrichment and universal stem-overlap / `core_id` collision guards before spending any LLM quota:
+  * `ccfddl/ccf-deadlines` (`allconf.yml` + `allacc.yml` acceptance rates, rebuttal deadlines, and deterministic biennial detection)
+  * `sec-deadlines/sec-deadlines.github.io` (Security, Privacy & Crypto multi-cycles + DBLP IDs)
+  * `se-deadlines/se-deadlines.github.io` + `core_rankings.yml` (ICORE 2026 `core_id` matching + `conf.researchr.org` sibling track folding)
+  * `huggingface/ai-deadlines` (tarball stream for AI/ML/CV/NLP/Robotics timelines & cross-enrichment)
+  * `EPeillard/xr-hci-deadlines` (XR/HCI official URLs, descriptions, and biennial metadata only)
+* **Cascading LLM Extraction (Phase 1 & Phase 2)**:
+  * *Phase 1 (Official Website)*: Grounded search targeted at the domain and official site of the target edition, extracting dates, location, conference dates, review mode, page limit, portal, and multiple cycles.
+  * *Phase 2 (Aggregators)*: Fallback search on trusted reference aggregators (e.g., WikiCFP, Research.com) if the official site is not yet listed.
+* **Quota, Timeout & Fault Tolerance**: Distinguishes transient API errors (`TransientAPIError` with exponential backoff and a 10-error circuit breaker) from real missing data so existing records are never overwritten during upstream outages, bounded by a 4-hour runtime budget and `if: always()` CI commits.
+* **Dynamic Verification & Lifecycle Management**: Monitors approaching deadlines for extensions, rolls over finished/missed editions to `Target Year + 1` with 75-day hibernation, and opens/closes automated GitHub alert issues (`[Pipeline Alert] Automated Conference Update Degraded`) on prolonged CI failures.
 * **Data Hygiene & Validation**:
-  * Enforces strict chronological order (Abstract $\le$ Submission $\le$ Notification).
-  * Validates year boundaries (`[target_year - 1, target_year + 1]`).
+  * Enforces strict chronological order (Abstract $\le$ Submission $\le$ Notification), rejects bare aggregator root URLs, and validates year boundaries.
 
 ---
 
@@ -126,7 +130,7 @@ ICORESearch/
 ## 🔧 Manual Overrides
 
 If a conference entry requires manual correction:
-1. Edit [conferences_db.json](file:///home/johan/Documents/IUT/codeOnGit/ICORESearch/conferences_db.json).
+1. Edit [conferences_db.json](conferences_db.json).
 2. Set `"manual_override": true` for the corresponding acronym.
 3. The `update_db.py` pipeline will preserve your manual edits and skip automatic updates for that entry.
 

@@ -5,36 +5,49 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ICORESearch - Conference Dashboard</title>
     <meta name="description" content="Dashboard for filtering and exploring computer science conferences based on CORE rankings.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='28' fill='%2360a5fa'%3EIC%3C/text%3E%3C/svg%3E">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=1.3">
+    <link rel="stylesheet" href="styles.css?v=2.1">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
-    <script src="script.js?v=1.3" defer></script>
+    <script src="script.js?v=2.1" defer></script>
 </head>
 <body>
     <div class="app-container">
         <header>
             <h1>ICORESearch Dashboard</h1>
-            <p>Filter, explore, and export conference data seamlessly.</p>
+            <p>Filter, explore, and export CORE-ranked computer science conference deadlines.</p>
         </header>
 
         <section class="filters-section glass-panel">
+            <div class="filter-group search-group">
+                <label for="global-search">Search</label>
+                <div class="search-input-wrapper">
+                    <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+                    </svg>
+                    <input type="text" id="global-search" placeholder="Acronym, name, topics, location... (Press /)" autocomplete="off">
+                    <button type="button" id="clear-search-btn" class="clear-search-btn hidden" title="Clear search" aria-label="Clear search">&times;</button>
+                </div>
+            </div>
+
             <div class="filter-group relative">
-                <label>Themes / Topics</label>
+                <span class="filter-label">Themes / Topics</span>
                 <div class="custom-select" id="theme-select-btn">
                     <span class="placeholder" id="theme-select-label">All Themes</span>
                     <svg class="chevron" viewBox="0 0 24 24" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                 </div>
                 <div class="dropdown-menu hidden" id="theme-dropdown-menu">
                     <div class="dropdown-search">
-                        <input type="text" id="theme-search" placeholder="Search themes...">
+                        <input type="text" id="theme-search" placeholder="Search themes..." aria-label="Search themes">
                     </div>
                     <div class="tree-container" id="theme-tree">
                         <div style="padding: 10px; text-align: center; color: var(--text-muted);">Loading themes...</div>
                     </div>
                 </div>
             </div>
+
             <div class="filter-group relative">
-                <label>Ranks</label>
+                <span class="filter-label">Ranks</span>
                 <div class="custom-select" id="rank-select-btn">
                     <span class="placeholder" id="rank-select-label">All Ranks</span>
                     <svg class="chevron" viewBox="0 0 24 24" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
@@ -57,11 +70,20 @@
                             <input type="checkbox" value="C" class="rank-checkbox" checked>
                             <span>C</span>
                         </label>
+                        <label class="checkbox-container">
+                            <input type="checkbox" value="National/Regional" class="rank-checkbox" checked>
+                            <span>National/Regional</span>
+                        </label>
+                        <label class="checkbox-container">
+                            <input type="checkbox" value="Other" class="rank-checkbox" checked>
+                            <span>Other</span>
+                        </label>
                     </div>
                 </div>
             </div>
+
             <div class="filter-group relative">
-                <label>Year</label>
+                <span class="filter-label">Year</span>
                 <div class="custom-select" id="year-select-btn">
                     <span class="placeholder" id="year-select-label">All Years</span>
                     <svg class="chevron" viewBox="0 0 24 24" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
@@ -72,8 +94,9 @@
                     </div>
                 </div>
             </div>
+
             <div class="filter-group relative">
-                <label>Status</label>
+                <span class="filter-label">Status</span>
                 <div class="custom-select" id="status-select-btn">
                     <span class="placeholder" id="status-select-label">All Statuses</span>
                     <svg class="chevron" viewBox="0 0 24 24" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
@@ -81,30 +104,68 @@
                 <div class="dropdown-menu hidden" id="status-dropdown-menu">
                     <div class="rank-options">
                         <label class="checkbox-container">
-                            <input type="checkbox" value="found" class="status-checkbox" checked>
-                            <span>Found (Success)</span>
+                            <input type="checkbox" value="done" class="status-checkbox" checked>
+                            <span>Confirmed Dates</span>
+                        </label>
+                        <label class="checkbox-container">
+                            <input type="checkbox" value="pending" class="status-checkbox" checked>
+                            <span>Pending / Awaiting CFP</span>
+                        </label>
+                        <label class="checkbox-container">
+                            <input type="checkbox" value="periodic" class="status-checkbox" checked>
+                            <span>Biennial / Triennial</span>
                         </label>
                         <label class="checkbox-container">
                             <input type="checkbox" value="notfound" class="status-checkbox" checked>
-                            <span>Not Found / Failed</span>
+                            <span>Not Found</span>
+                        </label>
+                        <label class="checkbox-container">
+                            <input type="checkbox" value="discontinued" class="status-checkbox" checked>
+                            <span>Discontinued</span>
                         </label>
                     </div>
                 </div>
             </div>
+
             <div class="filter-group">
                 <label for="date-depot-filter">Submission (On/After)</label>
                 <input type="date" id="date-depot-filter">
             </div>
+
             <div class="filter-group">
                 <label for="date-reponse-filter">Notification (On/Before)</label>
                 <input type="date" id="date-reponse-filter">
             </div>
+
             <div class="filter-actions">
-                <button id="reset-btn" class="btn btn-secondary">Reset</button>
-                <button id="export-btn" class="btn btn-primary">
+                <button type="button" id="reset-btn" class="btn btn-secondary">Reset</button>
+                <button type="button" id="share-btn" class="btn btn-secondary" title="Copy shareable link with current filters">
+                    <svg style="width: 15px; height: 15px; margin-right: 6px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path></svg>
+                    Share Filters
+                </button>
+                <button type="button" id="export-ics-btn" class="btn btn-secondary" title="Export upcoming deadlines in filtered view as .ics calendar">
+                    <svg style="width: 15px; height: 15px; margin-right: 6px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                    Export .ics
+                </button>
+                <button type="button" id="export-btn" class="btn btn-primary">
                     <svg style="width: 16px; height: 16px; margin-right: 6px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
                     Export CSV
                 </button>
+            </div>
+        </section>
+
+        <section class="toolbar-section glass-panel">
+            <div class="stats-bar">
+                <span class="stat-item" id="stats-count">Loading conferences...</span>
+                <span class="stat-divider" aria-hidden="true">•</span>
+                <span class="stat-item stat-highlight" id="stats-upcoming">0 upcoming deadlines</span>
+                <span class="stat-divider" aria-hidden="true">•</span>
+                <span class="stat-item stat-muted" id="stats-freshness">Last DB check: N/A</span>
+            </div>
+            <div class="quick-toggles">
+                <button type="button" id="toggle-upcoming" class="toggle-pill" aria-pressed="false">Upcoming Deadlines Only</button>
+                <button type="button" id="toggle-watchlist" class="toggle-pill" aria-pressed="false">★ Watchlist (0)</button>
+                <button type="button" id="toggle-extended" class="toggle-pill" aria-pressed="false">Extended / Multi-cycle</button>
             </div>
         </section>
 
@@ -113,15 +174,16 @@
                 <table id="conferences-table">
                     <thead>
                         <tr>
-                            <th data-sort="Acronym">Acronym</th>
-                            <th data-sort="Year">Year</th>
-                            <th data-sort="Name">Name</th>
-                            <th data-sort="Rank">Rank</th>
-                            <th data-sort="Submission Deadline">Submission</th>
-                            <th data-sort="Notification Date">Notification</th>
-                            <th data-sort="Topics">Topics</th>
-                            <th data-sort="Status">Status</th>
-                            <th data-sort="URL">Link</th>
+                            <th class="star-col" title="Watchlist">★</th>
+                            <th data-sort="acronym">Acronym</th>
+                            <th data-sort="year">Year</th>
+                            <th data-sort="name">Name</th>
+                            <th data-sort="rank">Rank</th>
+                            <th data-sort="submission_deadline">Submission</th>
+                            <th data-sort="notification_date">Notification</th>
+                            <th data-sort="topics">Topics</th>
+                            <th data-sort="status">Status</th>
+                            <th>Actions</th>
                         </tr>
                     </thead>
                     <tbody id="table-body">
@@ -130,6 +192,28 @@
                 </table>
             </div>
         </section>
+    </div>
+
+    <!-- Detail Modal -->
+    <div id="detail-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <div class="modal-header-main">
+                    <div class="modal-title-row">
+                        <h2 id="modal-title">Conference</h2>
+                        <div id="modal-badges" class="modal-badges"></div>
+                    </div>
+                    <p id="modal-subtitle" class="modal-subtitle"></p>
+                </div>
+                <div class="modal-header-actions">
+                    <button type="button" id="modal-watchlist-btn" class="star-btn modal-star-btn" title="Toggle watchlist" aria-label="Toggle watchlist">☆</button>
+                    <button type="button" id="modal-close-btn" class="modal-close-btn" title="Close (Esc)" aria-label="Close modal">&times;</button>
+                </div>
+            </div>
+            <div id="modal-body" class="modal-body">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
     </div>
 </body>
 </html>

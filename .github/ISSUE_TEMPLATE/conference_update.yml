@@ -1,0 +1,82 @@
+name: Conference Update / Correction
+description: Submit a conference deadline update, new edition URL, or metadata correction for ICORESearch.
+title: "[Conference Update]: "
+labels:
+  - conference-update
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to report missing, updated, or incorrect conference deadlines and metadata.
+  - type: input
+    id: acronym
+    attributes:
+      label: Conference Acronym
+      description: Official CORE conference acronym (e.g., ICML, CCS, CVPR).
+      placeholder: CVPR
+    validations:
+      required: true
+  - type: input
+    id: year
+    attributes:
+      label: Edition Year
+      description: Target edition year (YYYY).
+      placeholder: "2027"
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Official Conference URL
+      description: Direct link to the edition's official website.
+      placeholder: https://cvpr.thecvf.com/Conferences/2027
+    validations:
+      required: false
+  - type: input
+    id: abstract_deadline
+    attributes:
+      label: Abstract Deadline
+      description: Format YYYY-MM-DD (leave blank if none or TBD).
+      placeholder: "2026-11-07"
+    validations:
+      required: false
+  - type: input
+    id: submission_deadline
+    attributes:
+      label: Paper Submission Deadline
+      description: Format YYYY-MM-DD (leave blank if TBD).
+      placeholder: "2026-11-14"
+    validations:
+      required: false
+  - type: input
+    id: notification_date
+    attributes:
+      label: Notification Date
+      description: Format YYYY-MM-DD (leave blank if TBD).
+      placeholder: "2027-02-26"
+    validations:
+      required: false
+  - type: input
+    id: location
+    attributes:
+      label: Location
+      description: City and Country, or Virtual.
+      placeholder: Seattle, USA
+    validations:
+      required: false
+  - type: input
+    id: conference_dates
+    attributes:
+      label: Conference Dates
+      description: Dates when the conference takes place.
+      placeholder: June 15-19, 2027
+    validations:
+      required: false
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional Notes / Source
+      description: Include Call for Papers URL, multiple submission cycles, review mode, page limit, or links confirming the update.
+      placeholder: Deadline extended from ... / Source link ...
+    validations:
+      required: false

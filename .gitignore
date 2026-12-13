@@ -13,6 +13,7 @@ config.yaml
 *.log
 *.text
 execution_logs.jsonl
+.pipeline_run_summary.json
 *backup*.csv
 *(copie)*.csv
 
