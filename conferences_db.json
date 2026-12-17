@@ -41,7 +41,7 @@
   "ACL": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "ACL",
@@ -214,7 +214,7 @@
   "CAV": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "CAV",
@@ -262,7 +262,7 @@
   "CCS": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "CCS",
@@ -317,7 +317,7 @@
   "CHI": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "CHI",
@@ -365,7 +365,7 @@
   "COLT": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "COLT",
@@ -411,9 +411,9 @@
     "acceptance_rate_pct": 29.1
   },
   "CRYPTO": {
-    "status": "INCOMPLETE",
-    "status_detail": "Wrong Edition / Date Not Found",
-    "last_checked": "2026-12-13",
+    "status": "DONE",
+    "status_detail": "Success (SEC-Deadlines)",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "CRYPTO",
@@ -421,38 +421,47 @@
     "year": 2027,
     "name": "Advances in Cryptology",
     "rank": "A*",
-    "url": "https://crypto.iacr.org/2026/",
+    "url": "https://crypto.iacr.org/2027/",
     "abstract_deadline": null,
-    "submission_deadline": null,
+    "submission_deadline": "2027-02-11",
     "notification_date": null,
-    "timezone": "US Pacific time",
+    "timezone": "AoE",
     "topics": "Theoretical and algorithmic foundations of cryptography, Symmetric and asymmetric cryptography, Post-quantum cryptography and lattice-based security, Cryptanalysis and security proofs, Foundational aspects of privacy-preserving technologies (e.g., FHE, MPC)",
     "short_description": "Flagship conference in the field of cryptology",
     "other_tracks": "N/A",
     "confidence_score": 10,
     "extended_deadline": false,
     "needs_manual_review": false,
-    "location": "Santa Barbara, California, United States",
-    "conference_dates": null,
+    "location": "Santa Barbara, CA, USA",
+    "conference_dates": "August 16-19, 2027",
     "cfp_url": null,
     "review_mode": null,
     "page_limit": null,
     "portal": null,
     "has_multiple_cycles": false,
-    "cycles": [],
-    "dblp_id": null,
-    "data_source": "aggregator",
+    "cycles": [
+      {
+        "name": "Round 1",
+        "abstract_deadline": null,
+        "submission_deadline": "2027-02-11",
+        "rebuttal_deadline": null,
+        "notification_date": null
+      }
+    ],
+    "dblp_id": "crypto",
+    "data_source": "sec-deadlines",
     "rebuttal_deadline": null,
     "acceptance_rate": "24.7% (193/781, 2026)",
     "acceptance_rate_pct": 24.7,
     "sources_matched": [
-      "ccfddl-acc"
+      "ccfddl-acc",
+      "sec-deadlines"
     ]
   },
   "CVPR": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "CVPR",
@@ -500,7 +509,7 @@
   "DAC": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "DAC",
@@ -663,7 +672,7 @@
   "EuroCrypt": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "EuroCrypt",
@@ -750,7 +759,7 @@
   "FSE": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "FSE",
@@ -965,7 +974,7 @@
   "ICAPS": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "ICAPS",
@@ -1051,7 +1060,7 @@
   "ICDE": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "ICDE",
@@ -1106,7 +1115,7 @@
   "ICDM": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "ICDM",
@@ -1152,48 +1161,39 @@
     "acceptance_rate_pct": 13.5
   },
   "ICLR": {
-    "status": "DONE",
-    "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "status": "PENDING",
+    "status_detail": "Edition 2027 finished (Waiting for 2028)",
+    "last_checked": null,
     "manual_override": false,
-    "hibernate_until": null,
+    "hibernate_until": "2027-03-02",
     "acronym": "ICLR",
-    "target_year": 2027,
-    "year": 2027,
+    "target_year": 2028,
+    "year": 2028,
     "name": "International Conference on Learning Representations",
     "rank": "A*",
     "url": "https://iclr.cc/Conferences/2027",
-    "abstract_deadline": "2026-09-18",
-    "submission_deadline": "2026-09-25",
-    "notification_date": "2026-12-16",
+    "abstract_deadline": null,
+    "submission_deadline": null,
+    "notification_date": null,
     "timezone": "AoE",
     "topics": "unsupervised representation learning, self-supervised representation learning, semi-supervised representation learning, supervised representation learning, transfer learning, meta learning, lifelong learning, reinforcement learning, representation learning for computer vision, audio, language, and other modalities, metric learning, kernel learning, probabilistic methods, generative models, causal reasoning, optimization, learning theory, learning on graphs and other geometries & topologies, societal considerations including fairness, safety, privacy, visualization or interpretation of learned representations, datasets and benchmarks, infrastructure, software libraries, hardware, neurosymbolic & hybrid AI systems",
     "short_description": "We invite submissions to the 14th International Conference on Learning Representations from all areas of machine learning.",
-    "other_tracks": "[]",
+    "other_tracks": "N/A",
     "confidence_score": 10,
     "extended_deadline": false,
     "needs_manual_review": false,
-    "location": "San Francisco, CA, USA",
-    "conference_dates": "April 26-28, 2027",
+    "location": null,
+    "conference_dates": null,
     "cfp_url": null,
     "review_mode": null,
     "page_limit": null,
     "portal": null,
     "has_multiple_cycles": false,
-    "cycles": [
-      {
-        "name": "Round 1",
-        "abstract_deadline": "2026-09-18",
-        "submission_deadline": "2026-09-25",
-        "rebuttal_deadline": "2026-11-18",
-        "notification_date": "2026-12-16"
-      }
-    ],
+    "cycles": [],
     "dblp_id": "iclr",
-    "data_source": "ccfddl",
-    "rebuttal_deadline": "2026-11-18",
+    "data_source": null,
+    "rebuttal_deadline": null,
     "sources_matched": [
-      "ccfddl",
       "ccfddl-acc"
     ],
     "acceptance_rate": "27.4% (5355/19525, 2026)",
@@ -1202,7 +1202,7 @@
   "ICML": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "ICML",
@@ -1250,7 +1250,7 @@
   "ICRA": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "ICRA",
@@ -1298,7 +1298,7 @@
   "ICSE": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "ICSE",
@@ -1398,7 +1398,7 @@
   "IJCAI": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "IJCAI",
@@ -1484,7 +1484,7 @@
   "ISCA": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "ISCA",
@@ -1616,7 +1616,7 @@
   "KR": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "KR",
@@ -1664,7 +1664,7 @@
   "LICS": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "LICS",
@@ -1790,7 +1790,7 @@
   "NDSS": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "NDSS",
@@ -1884,7 +1884,7 @@
   "OSDI": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "OSDI",
@@ -1932,7 +1932,7 @@
   "PERCOM": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "PERCOM",
@@ -1980,7 +1980,7 @@
   "PLDI": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "PLDI",
@@ -2067,7 +2067,7 @@
   "PODS": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "PODS",
@@ -2161,7 +2161,7 @@
   "SIGCOMM": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "SIGCOMM",
@@ -2209,7 +2209,7 @@
   "SIGGRAPH": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "SIGGRAPH",
@@ -2295,7 +2295,7 @@
   "SIGIR": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "SIGIR",
@@ -2343,7 +2343,7 @@
   "SIGMETRICS": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "SIGMETRICS",
@@ -2405,7 +2405,7 @@
   "SIGMOD": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "SIGMOD",
@@ -2474,7 +2474,7 @@
   "SoCG": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "SoCG",
@@ -2600,7 +2600,7 @@
   "SP": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "SP",
@@ -2655,7 +2655,7 @@
   "STOC": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "STOC",
@@ -2703,7 +2703,7 @@
   "UIST": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "UIST",
@@ -2751,7 +2751,7 @@
   "USENIX-Security": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "USENIX-Security",
@@ -2806,7 +2806,7 @@
   "VLDB": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "VLDB",
@@ -2931,7 +2931,7 @@
   "VR": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "VR",
@@ -2979,7 +2979,7 @@
   "WWW": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "WWW",
@@ -3105,7 +3105,7 @@
   "RE": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "RE",
@@ -3195,7 +3195,7 @@
   "RecSys": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "RecSys",
@@ -3243,7 +3243,7 @@
   "RTAS": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "RTAS",
@@ -3330,7 +3330,7 @@
   "SAT": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "SAT",
@@ -3378,7 +3378,7 @@
   "SC": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "SC",
@@ -3630,7 +3630,7 @@
   "UAI": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "UAI",
@@ -3678,7 +3678,7 @@
   "USENIX": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "USENIX",
@@ -3765,7 +3765,7 @@
   "WSDM": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "WSDM",
@@ -3821,7 +3821,7 @@
   "ICME": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "ICME",
@@ -3869,7 +3869,7 @@
   "ICPC": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "ICPC",
@@ -3954,7 +3954,7 @@
   "ICS": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "ICS",
@@ -4039,7 +4039,7 @@
   "ICSME": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "ICSME",
@@ -4193,7 +4193,7 @@
   "ICST": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "ICST",
@@ -4241,7 +4241,7 @@
   "ICWSM": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "ICWSM",
@@ -4339,7 +4339,7 @@
   "IMC": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "IMC",
@@ -4394,7 +4394,7 @@
   "Interspeech": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "Interspeech",
@@ -4442,7 +4442,7 @@
   "IPDPS": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "IPDPS",
@@ -4487,7 +4487,7 @@
   "IROS": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "IROS",
@@ -4589,7 +4589,7 @@
   "ISSTA": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "ISSTA",
@@ -4712,37 +4712,37 @@
     "acceptance_rate_pct": 25.1
   },
   "LAK": {
-    "status": "DONE",
-    "status_detail": "Success (Official Site)",
-    "last_checked": "2026-12-16",
+    "status": "PENDING",
+    "status_detail": "Edition 2027 finished (Waiting for 2028)",
+    "last_checked": null,
     "manual_override": false,
-    "hibernate_until": null,
+    "hibernate_until": "2027-03-02",
     "acronym": "LAK",
-    "target_year": 2027,
-    "year": 2027,
+    "target_year": 2028,
+    "year": 2028,
     "name": "International Conference on Learning Analytics and Knowledge",
     "rank": "A",
     "url": "https://www.solaresearch.org/events/lak/lak27/",
-    "abstract_deadline": "2026-09-21",
-    "submission_deadline": "2026-09-28",
-    "notification_date": "2026-11-06",
+    "abstract_deadline": null,
+    "submission_deadline": null,
+    "notification_date": null,
     "timezone": "AoE",
     "topics": "learner agency, well-being, equity, inclusion, lifelong learning, design, implementation, and evaluation of interventions",
     "short_description": "Leveraging learning analytics to help individuals and communities thrive.",
-    "other_tracks": "[{'track_name': 'LAK26 Data Challenge', 'submission_date': '2025-12-18'}, {'track_name': 'LAK Theory / General Workshops', 'submission_date': '2025-12-04'}]",
+    "other_tracks": "N/A",
     "confidence_score": 10,
     "extended_deadline": false,
     "needs_manual_review": false,
-    "location": "Recife, Brazil",
-    "conference_dates": "March 10-12, 2027",
-    "cfp_url": "https://www.solaresearch.org/events/lak/lak27/general-call/",
+    "location": null,
+    "conference_dates": null,
+    "cfp_url": null,
     "review_mode": null,
     "page_limit": null,
     "portal": "EasyChair",
     "has_multiple_cycles": false,
     "cycles": [],
     "dblp_id": null,
-    "data_source": "official_site",
+    "data_source": null,
     "rebuttal_deadline": null,
     "acceptance_rate": null,
     "acceptance_rate_pct": null,
@@ -4751,7 +4751,7 @@
   "MICCAI": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "MICCAI",
@@ -4799,7 +4799,7 @@
   "Middleware": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "Middleware",
@@ -4851,7 +4851,7 @@
   "Mobisys": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "Mobisys",
@@ -4899,7 +4899,7 @@
   "MODELS": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "MODELS",
@@ -4947,7 +4947,7 @@
   "MSR": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "MSR",
@@ -5093,7 +5093,7 @@
   "OOPSLA": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "OOPSLA",
@@ -5148,7 +5148,7 @@
   "PETS": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "PETS",
@@ -5217,7 +5217,7 @@
   "CCC": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "CCC",
@@ -5265,7 +5265,7 @@
   "CSF": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "CSF",
@@ -5360,7 +5360,7 @@
   "AAMAS": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "AAMAS",
@@ -5455,7 +5455,7 @@
   "ISMB": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "ISMB",
@@ -5503,7 +5503,7 @@
   "MMSys": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "MMSys",
@@ -5558,7 +5558,7 @@
   "DSN": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "DSN",
@@ -5985,7 +5985,7 @@
   "IEEE VIS": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "IEEE VIS",
@@ -6259,7 +6259,7 @@
   "AISTATS": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "AISTATS",
@@ -6307,7 +6307,7 @@
   "AsiaCCS": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "AsiaCCS",
@@ -6515,7 +6515,7 @@
   "CADE": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "CADE",
@@ -6563,7 +6563,7 @@
   "CaiSE": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "CaiSE",
@@ -6650,7 +6650,7 @@
   "CHES": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "CHES",
@@ -6793,7 +6793,7 @@
   "CoNEXT": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "CoNEXT",
@@ -6925,7 +6925,7 @@
   "DIS": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "DIS",
@@ -7049,7 +7049,7 @@
   "EASE": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "EASE",
@@ -7144,7 +7144,7 @@
   "ECAI": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "ECAI",
@@ -7231,7 +7231,7 @@
   "ECML PKDD": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "ECML PKDD",
@@ -7279,7 +7279,7 @@
   "ECOOP": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "ECOOP",
@@ -7478,7 +7478,7 @@
   "ESORICS": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "ESORICS",
@@ -7534,7 +7534,7 @@
   "EuroS&P": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "EuroS&P",
@@ -7582,7 +7582,7 @@
   "FAST": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "FAST",
@@ -7713,7 +7713,7 @@
   "GECCO": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "GECCO",
@@ -7761,7 +7761,7 @@
   "HotOS": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "HotOS",
@@ -7806,7 +7806,7 @@
   "HPDC": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "HPDC",
@@ -7854,7 +7854,7 @@
   "ICDAR": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "ICDAR",
@@ -7909,7 +7909,7 @@
   "ICDCS": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "ICDCS",
@@ -8030,7 +8030,7 @@
   "ICFP": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "ICFP",
@@ -8144,7 +8144,7 @@
   "ACISP": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "ACISP",
@@ -8974,7 +8974,7 @@
   "ICMR": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "ICMR",
@@ -9250,7 +9250,7 @@
   "ICPR": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "ICPR",
@@ -9487,7 +9487,7 @@
   "IDC": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "IDC",
@@ -9724,7 +9724,7 @@
   "IJCB": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "IJCB",
@@ -9810,7 +9810,7 @@
   "IJCNN": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "IJCNN",
@@ -9972,7 +9972,7 @@
   "Interact": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "Interact",
@@ -10058,7 +10058,7 @@
   "ISIT": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "ISIT",
@@ -10263,7 +10263,7 @@
   "IWQoS": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "IWQoS",
@@ -10708,7 +10708,7 @@
   "MDM": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "MDM",
@@ -10832,7 +10832,7 @@
   "MobileHCI": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "MobileHCI",
@@ -11016,7 +11016,7 @@
   "Networking": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "Networking",
@@ -11064,7 +11064,7 @@
   "NOMS": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "NOMS",
@@ -11112,7 +11112,7 @@
   "NOSSDAV": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "NOSSDAV",
@@ -11313,7 +11313,7 @@
   "PAKDD": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "PAKDD",
@@ -11626,7 +11626,7 @@
   "COMPSAC": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "COMPSAC",
@@ -11880,20 +11880,20 @@
     "sources_matched": []
   },
   "CSL": {
-    "status": "DONE",
-    "status_detail": "Success (Official Site)",
-    "last_checked": "2026-12-16",
+    "status": "PENDING",
+    "status_detail": "Edition 2027 finished (Waiting for 2028)",
+    "last_checked": null,
     "manual_override": false,
-    "hibernate_until": null,
+    "hibernate_until": "2027-03-02",
     "acronym": "CSL",
-    "target_year": 2027,
-    "year": 2027,
+    "target_year": 2028,
+    "year": 2028,
     "name": "Annual Conference on Computer Science Logic",
     "rank": "B",
     "url": "https://csl2027.github.io/",
-    "abstract_deadline": "2026-07-08",
-    "submission_deadline": "2026-07-15",
-    "notification_date": "2026-10-15",
+    "abstract_deadline": null,
+    "submission_deadline": null,
+    "notification_date": null,
     "timezone": "AoE",
     "topics": "automata and games, automated deduction, category theory, categorical logic, topological semantics, coalgebra, computability, concurrency and distributed computation, constructive mathematics, cyclic proofs, database theory, decision procedures, denotational semantics, description logics, domain theory, effects, equational logic and term rewriting, finite model theory, first-order logic, formal methods, foundations of programming languages, game semantics, higher-order logic, interactive theorem proving, intersection types, knowledge representation and reasoning, lambda calculus and combinatory logic, linear logic, logic programming and constraints, logical aspects of AI, logical aspects of computational complexity, logical aspects of quantum computing, modal and temporal logic, model checking, nonmonotonic reasoning, probabilistic methods, program synthesis, proof theory, realizability, security and privacy, specification, extraction and transformation of programs, type systems, type theory, verification and program analysis",
     "short_description": "It is an interdisciplinary conference, spanning across both basic and application oriented research in mathematical logic and computer science.",
@@ -11901,16 +11901,16 @@
     "confidence_score": 10,
     "extended_deadline": false,
     "needs_manual_review": false,
-    "location": "Brighton, UK",
-    "conference_dates": "January 26-29, 2027",
-    "cfp_url": "https://csl2027.github.io/",
+    "location": null,
+    "conference_dates": null,
+    "cfp_url": null,
     "review_mode": "double-blind",
     "page_limit": "15 pages LIPIcs (+ references + appendix)",
     "portal": "https://form.sdu.dk/CSL2027/",
     "has_multiple_cycles": false,
     "cycles": [],
     "dblp_id": null,
-    "data_source": "official_site",
+    "data_source": null,
     "rebuttal_deadline": null,
     "acceptance_rate": null,
     "acceptance_rate_pct": null,
@@ -11919,7 +11919,7 @@
   "CT-RSA": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "CT-RSA",
@@ -12171,37 +12171,54 @@
     "sources_matched": []
   },
   "DocEng": {
-    "status": "PENDING",
-    "status_detail": "Edition 2026 finished (Waiting for 2027)",
-    "last_checked": null,
+    "status": "DONE",
+    "status_detail": "Success (Official Site)",
+    "last_checked": "2026-12-17",
     "manual_override": false,
-    "hibernate_until": "2026-10-11",
+    "hibernate_until": null,
     "acronym": "DocEng",
     "target_year": 2027,
     "year": 2027,
     "name": "ACM Symposium on Document Engineering",
     "rank": "B",
-    "url": "N/A",
-    "abstract_deadline": null,
-    "submission_deadline": null,
-    "notification_date": null,
+    "url": "https://doceng.org/",
+    "abstract_deadline": "2027-04-13",
+    "submission_deadline": "2027-04-20",
+    "notification_date": "2027-05-24",
     "timezone": "AoE",
-    "topics": "AI-powered document solutions, sustainable document processing, trust & security, accessibility, scalable systems, semantic analysis, generative AI, blockchain, LLM integration, Document Trust, Privacy and Security",
-    "short_description": "seeks original research papers that advance the state of the art in computational creation and processing of documents as structured, multifaceted information objects.",
-    "other_tracks": "[{'track_name': 'Short Papers & Demos', 'submission_date': '2026-06-09'}, {'track_name': 'OCRs for Corpus Extraction for the Maltese Language Competition', 'submission_date': '2026-06-30'}, {'track_name': 'Photographed Document Image Binarization Competition', 'submission_date': '2026-07-16'}]",
+    "topics": "Security, interoperability, reliability, accessibility, and human factors, Document security, privacy, compliance, authentication, and integrity, Application of emerging technologies (e.g., Blockchain, quantum computing, Deep learning, generative AI, LLMs), Systems for visual document analysis and historical document processing, Digital humanities, digital preservation/archiving, and open science",
+    "short_description": "The symposium seeks original research that advances the state of the art in computational creation and processing of documents as structured, multifaceted information objects.",
+    "other_tracks": "[{'track_name': 'Demonstrations', 'submission_date': None}]",
     "confidence_score": 10,
     "extended_deadline": false,
     "needs_manual_review": false,
-    "location": null,
-    "conference_dates": null,
-    "cfp_url": null,
-    "review_mode": null,
-    "page_limit": null,
-    "portal": null,
-    "has_multiple_cycles": false,
-    "cycles": [],
+    "location": "Calgary, Canada",
+    "conference_dates": "August 24-27, 2027",
+    "cfp_url": "https://doceng.org/",
+    "review_mode": "single-blind",
+    "page_limit": "Full papers: 10 pages; Short papers: 5 pages",
+    "portal": "EasyChair",
+    "has_multiple_cycles": true,
+    "cycles": [
+      {
+        "name": "Cycle 1",
+        "abstract_deadline": "2027-04-13",
+        "submission_deadline": "2027-04-20",
+        "notification_date": "2027-05-24"
+      },
+      {
+        "name": "Cycle 2",
+        "abstract_deadline": "2027-05-28",
+        "submission_deadline": "2027-06-04",
+        "notification_date": "2027-07-09"
+      }
+    ],
     "dblp_id": null,
-    "data_source": null
+    "data_source": "official_site",
+    "rebuttal_deadline": null,
+    "acceptance_rate": null,
+    "acceptance_rate_pct": null,
+    "sources_matched": []
   },
   "DS": {
     "status": "PENDING",
@@ -12580,7 +12597,7 @@
   "ESANN": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "ESANN",
@@ -12661,7 +12678,7 @@
   "EUROGP": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "EUROGP",
@@ -12781,7 +12798,7 @@
   "EuroVis": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "EuroVis",
@@ -12829,7 +12846,7 @@
   "EvoApplications": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "EvoApplications",
@@ -12877,7 +12894,7 @@
   "EvoCOP": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "EvoCOP",
@@ -13024,7 +13041,7 @@
   "FG": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "FG",
@@ -13110,7 +13127,7 @@
   "FSCD": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "FSCD",
@@ -13191,7 +13208,7 @@
   "GI": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "GI",
@@ -13511,7 +13528,7 @@
   "ICCCN": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "ICCCN",
@@ -13660,7 +13677,7 @@
   "ICIP": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "ICIP",
@@ -13812,7 +13829,7 @@
   "EDBT": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "EDBT",
@@ -13945,7 +13962,7 @@
   "ESWC": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "ESWC",
@@ -14208,7 +14225,7 @@
   "ISPASS": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "ISPASS",
@@ -14256,7 +14273,7 @@
   "ETS": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "ETS",
@@ -14339,7 +14356,7 @@
   "CCGRID": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "CCGRID",
@@ -14621,7 +14638,7 @@
   "DASFAA": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "DASFAA",
@@ -15012,7 +15029,7 @@
   "ACNS": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "ACNS",
@@ -15067,7 +15084,7 @@
   "CHASE": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "CHASE",
@@ -15218,7 +15235,7 @@
   "PacificVis": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "PacificVis",
@@ -15447,7 +15464,7 @@
   "ALT": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "ALT",
@@ -16284,7 +16301,7 @@
   "CC": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "CC",
@@ -16329,7 +16346,7 @@
   "CEC": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "CEC",
@@ -16625,7 +16642,7 @@
   "RECOMB": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "RECOMB",
@@ -16673,7 +16690,7 @@
   "REFSQ": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "REFSQ",
@@ -17062,7 +17079,7 @@
   "SECON": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "SECON",
@@ -17410,7 +17427,7 @@
   "SPAA": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "SPAA",
@@ -17632,7 +17649,7 @@
   "SSTD": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "SSTD",
@@ -18916,7 +18933,7 @@
   "SACMAT": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "SACMAT",
@@ -19490,7 +19507,7 @@
   "SPM": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "SPM",
@@ -21089,7 +21106,7 @@
   "CSCWD": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "CSCWD",
@@ -22830,7 +22847,7 @@
   "GMP": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "GMP",
@@ -24268,7 +24285,7 @@
   "ICMLA": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "ICMLA",
@@ -27803,7 +27820,7 @@
   "PEPM": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "PEPM",
@@ -28450,7 +28467,7 @@
   "SecureComm": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "SecureComm",
@@ -28708,7 +28725,7 @@
   "ICANN": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "ICANN",
@@ -28893,7 +28910,7 @@
   "ISCAS": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "ISCAS",
@@ -28941,7 +28958,7 @@
   "EvoMUSART": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "EvoMUSART",
@@ -29484,7 +29501,7 @@
   "WoWMoM": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "WoWMoM",
@@ -30336,7 +30353,7 @@
   "APWEB": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "APWEB",
@@ -30999,7 +31016,7 @@
   "CGI": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "CGI",
@@ -35490,7 +35507,7 @@
   "FCCM": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "FCCM",
@@ -36233,7 +36250,7 @@
   "SENSYS": {
     "status": "DONE",
     "status_detail": "Success (CCF-Deadlines)",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "manual_override": false,
     "hibernate_until": null,
     "acronym": "SENSYS",
